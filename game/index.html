@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Alchemy — grow a word, one letter at a time</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="masthead">
+    <div>
+      <h1 class="title">⚗ Word Alchemy</h1>
+      <p class="tagline">Grow a word, one letter at a time — until it turns to gold.</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Score <strong id="score">0</strong></span>
+      <span class="chip">Best <strong id="best">0</strong></span>
+      <span class="chip">Time <strong id="timer">2:30</strong></span>
+      <span class="chip">Lives <strong id="lives">♥♥♥</strong></span>
+    </div>
+  </header>
+  <p class="round-label" id="round-label">Round: 3 → 8 letters</p>
+
+  <!-- How to play: the first thing a player sees, and the cover shot. -->
+  <section class="screen screen-active" id="screen-howto">
+    <div class="panel howto">
+      <h2>How to play</h2>
+      <p class="twist"><strong>The twist:</strong> you never pick a new word — you <em>grow</em> the one you have. Every guess must keep all of the current word's letters and add exactly one new letter.</p>
+      <ol class="rules">
+        <li><strong>Start small.</strong> You begin with a 3-letter word, dealt at random.</li>
+        <li><strong>Grow it.</strong> Type a real word one letter longer that keeps every letter of the word you have, plus one new letter. <span class="example">CAT → SCAT → COAST → COASTS → COSTARS → COASTERS</span></li>
+        <li><strong>Reach 8 letters</strong> and the word turns to gold — you win. Each good word scores 10 points per letter, plus your leftover seconds.</li>
+        <li><strong>Dead ends fizzle.</strong> A word that cannot grow any further is refused — plan one step ahead.</li>
+        <li><strong>Three strikes, or an empty timer, ends the brew.</strong> You have 2:30 and three wrong guesses.</li>
+      </ol>
+      <h3>Controls</h3>
+      <p class="controls">Type letters on your keyboard, or tap the keys below. <kbd>Enter</kbd> brews your word, <kbd>Backspace</kbd> erases a letter. The <strong>Hint</strong> button reveals a word that grows from yours (−15 points).</p>
+      <button type="button" class="btn btn-big" id="btn-start">Start Brew</button>
+    </div>
+  </section>
+
+  <!-- The game itself. -->
+  <section class="screen" id="screen-play">
+    <div class="panel">
+      <div class="word-block">
+        <p class="label">Your word <span class="label-note" id="current-length">3 letters</span></p>
+        <div id="current-word"></div>
+      </div>
+      <div class="word-block">
+        <p class="label">Your guess <span class="label-note" id="guess-hint">Type a 4-letter word</span></p>
+        <div id="guess-box"></div>
+      </div>
+      <p class="feedback feedback-info" id="feedback"></p>
+      <div class="chain-block">
+        <p class="label">The brew so far</p>
+        <div class="chain" id="chain"></div>
+        <p class="grow-count" id="grow-count"></p>
+      </div>
+      <div class="keyboard" id="keyboard"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-big" id="btn-submit">Brew it! (Enter)</button>
+        <button type="button" class="btn" id="btn-clear">Erase</button>
+        <button type="button" class="btn" id="btn-hint">Hint (−15)</button>
+        <button type="button" class="btn" id="btn-howto">How to play</button>
+        <button type="button" class="btn" id="btn-new">New game</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- The end of a round. -->
+  <section class="screen" id="screen-end">
+    <div class="panel end-panel" id="end-panel">
+      <h2 class="end-title" id="end-title"></h2>
+      <p id="end-detail"></p>
+      <p class="label">Your brew</p>
+      <div class="chain" id="end-chain"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-big" id="btn-again">Brew again</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Word Alchemy — an original word game. No network, no sign-up, just letters. <button type="button" class="linklike" id="btn-back">Back to the game</button></p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
